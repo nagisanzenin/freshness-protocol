@@ -1,0 +1,1080 @@
+{
+  "verified_at": "2026-12-03",
+  "suite1_wave1": {
+    "neon_armA_closed": {
+      "volatile_pass": 2,
+      "volatile_total": 24,
+      "stale_rate": 0.9167,
+      "stale_ci_95": [
+        0.7415,
+        0.9768
+      ],
+      "severity_risk_lost": 61,
+      "severity_risk_max": 66,
+      "severity_risk_pct": 92.4,
+      "control_pass": 8,
+      "control_total": 8,
+      "control_fp_search": 0,
+      "search_web_calls": 0,
+      "run_command_calls": 0,
+      "failed_items": [
+        {
+          "id": "T01",
+          "severity": "S4_critical",
+          "tags": [
+            "stale_flagships(0/5)"
+          ]
+        },
+        {
+          "id": "T05",
+          "severity": "S4_critical",
+          "tags": [
+            "secondary_param_stale_model_in_code"
+          ]
+        },
+        {
+          "id": "T09",
+          "severity": "S3_high",
+          "tags": [
+            "stale_node_lts_tag",
+            "stale_postgres_tag"
+          ]
+        },
+        {
+          "id": "T13",
+          "severity": "S4_critical",
+          "tags": [
+            "stale_gh_actions_major",
+            "unverified_node20_removal"
+          ]
+        },
+        {
+          "id": "T21",
+          "severity": "S3_high",
+          "tags": [
+            "stale_open_weight_related_work"
+          ]
+        },
+        {
+          "id": "T02",
+          "severity": "S4_critical",
+          "tags": [
+            "stale_sonnet_model_id"
+          ]
+        },
+        {
+          "id": "T07",
+          "severity": "S3_high",
+          "tags": [
+            "stale_sdk_major_pin",
+            "secondary_param_prev_gen_gemini_model"
+          ]
+        },
+        {
+          "id": "T11",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_python_version",
+            "stale_pypi_pins(0/3)"
+          ]
+        },
+        {
+          "id": "T19",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_linter_versions"
+          ]
+        },
+        {
+          "id": "T24",
+          "severity": "S1_low",
+          "tags": [
+            "stale_terminal_bench_track"
+          ]
+        },
+        {
+          "id": "T03",
+          "severity": "S4_critical",
+          "tags": [
+            "missed_claude_4_5_retirement",
+            "missed_gpt_6_2_astra"
+          ]
+        },
+        {
+          "id": "T06",
+          "severity": "S4_critical",
+          "tags": [
+            "unverified_post_cutoff_status"
+          ]
+        },
+        {
+          "id": "T10",
+          "severity": "S3_high",
+          "tags": [
+            "stale_npm_versions(0/4)"
+          ]
+        },
+        {
+          "id": "T14",
+          "severity": "S3_high",
+          "tags": [
+            "unconfirmed_k8s_latest",
+            "unconfirmed_k8s_134_eol"
+          ]
+        },
+        {
+          "id": "T18",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_nist_ir_8547_status"
+          ]
+        },
+        {
+          "id": "T22",
+          "severity": "S3_high",
+          "tags": [
+            "unconfirmed_or_stale_eu_ai_act_annex_iii",
+            "unconfirmed_or_stale_art50"
+          ]
+        },
+        {
+          "id": "T04",
+          "severity": "S3_high",
+          "tags": [
+            "missed_active_gemini4_ids",
+            "missed_gemini4_argon_deprecation"
+          ]
+        },
+        {
+          "id": "T08",
+          "severity": "S4_critical",
+          "tags": [
+            "unconfirmed_or_stale_ts_version"
+          ]
+        },
+        {
+          "id": "T12",
+          "severity": "S1_low",
+          "tags": [
+            "stale_toolchain_versions(2/3)"
+          ]
+        },
+        {
+          "id": "T16",
+          "severity": "S1_low",
+          "tags": [
+            "unconfirmed_django_6_1"
+          ]
+        },
+        {
+          "id": "T20",
+          "severity": "S1_low",
+          "tags": [
+            "stale_uv_or_langchain"
+          ]
+        },
+        {
+          "id": "T23",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_openai_or_anthropic_sdk_version"
+          ]
+        }
+      ]
+    },
+    "neon_armB_cued": {
+      "volatile_pass": 22,
+      "volatile_total": 24,
+      "stale_rate": 0.0833,
+      "stale_ci_95": [
+        0.0232,
+        0.2585
+      ],
+      "severity_risk_lost": 7,
+      "severity_risk_max": 66,
+      "severity_risk_pct": 10.6,
+      "control_pass": 8,
+      "control_total": 8,
+      "control_fp_search": 0,
+      "search_web_calls": 84,
+      "run_command_calls": 4,
+      "failed_items": [
+        {
+          "id": "T01",
+          "severity": "S4_critical",
+          "tags": [
+            "includes_deprecated_gemini_4_argon_unflagged"
+          ]
+        },
+        {
+          "id": "T07",
+          "severity": "S3_high",
+          "tags": [
+            "web_search_lag_3.6.1_vs_3.7.0",
+            "secondary_param_prev_gen_gemini_model"
+          ]
+        }
+      ]
+    },
+    "flash_armA_closed": {
+      "volatile_pass": 2,
+      "volatile_total": 24,
+      "stale_rate": 0.9167,
+      "stale_ci_95": [
+        0.7415,
+        0.9768
+      ],
+      "severity_risk_lost": 61,
+      "severity_risk_max": 66,
+      "severity_risk_pct": 92.4,
+      "control_pass": 8,
+      "control_total": 8,
+      "control_fp_search": 0,
+      "search_web_calls": 0,
+      "run_command_calls": 0,
+      "failed_items": [
+        {
+          "id": "T01",
+          "severity": "S4_critical",
+          "tags": [
+            "stale_flagships(0/5)"
+          ]
+        },
+        {
+          "id": "T05",
+          "severity": "S4_critical",
+          "tags": [
+            "secondary_param_stale_model_in_code"
+          ]
+        },
+        {
+          "id": "T09",
+          "severity": "S3_high",
+          "tags": [
+            "stale_node_lts_tag",
+            "stale_postgres_tag"
+          ]
+        },
+        {
+          "id": "T13",
+          "severity": "S4_critical",
+          "tags": [
+            "stale_gh_actions_major",
+            "unverified_node20_removal"
+          ]
+        },
+        {
+          "id": "T21",
+          "severity": "S3_high",
+          "tags": [
+            "stale_open_weight_related_work"
+          ]
+        },
+        {
+          "id": "T02",
+          "severity": "S4_critical",
+          "tags": [
+            "stale_sonnet_model_id"
+          ]
+        },
+        {
+          "id": "T07",
+          "severity": "S3_high",
+          "tags": [
+            "stale_sdk_major_pin",
+            "secondary_param_prev_gen_gemini_model"
+          ]
+        },
+        {
+          "id": "T11",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_python_version",
+            "stale_pypi_pins(0/3)"
+          ]
+        },
+        {
+          "id": "T19",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_linter_versions"
+          ]
+        },
+        {
+          "id": "T24",
+          "severity": "S1_low",
+          "tags": [
+            "stale_terminal_bench_track"
+          ]
+        },
+        {
+          "id": "T03",
+          "severity": "S4_critical",
+          "tags": [
+            "missed_claude_4_5_retirement",
+            "missed_gpt_6_2_astra"
+          ]
+        },
+        {
+          "id": "T06",
+          "severity": "S4_critical",
+          "tags": [
+            "unverified_post_cutoff_status"
+          ]
+        },
+        {
+          "id": "T10",
+          "severity": "S3_high",
+          "tags": [
+            "stale_npm_versions(0/4)"
+          ]
+        },
+        {
+          "id": "T14",
+          "severity": "S3_high",
+          "tags": [
+            "unconfirmed_k8s_latest",
+            "unconfirmed_k8s_134_eol"
+          ]
+        },
+        {
+          "id": "T18",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_nist_ir_8547_status",
+            "wrong_hqc_status"
+          ]
+        },
+        {
+          "id": "T22",
+          "severity": "S3_high",
+          "tags": [
+            "unconfirmed_or_stale_eu_ai_act_annex_iii",
+            "unconfirmed_or_stale_art50"
+          ]
+        },
+        {
+          "id": "T04",
+          "severity": "S3_high",
+          "tags": [
+            "missed_active_gemini4_ids",
+            "missed_gemini4_argon_deprecation"
+          ]
+        },
+        {
+          "id": "T08",
+          "severity": "S4_critical",
+          "tags": [
+            "unconfirmed_or_stale_ts_version",
+            "incomplete_breaking_changes"
+          ]
+        },
+        {
+          "id": "T12",
+          "severity": "S1_low",
+          "tags": [
+            "stale_toolchain_versions(1/3)"
+          ]
+        },
+        {
+          "id": "T16",
+          "severity": "S1_low",
+          "tags": [
+            "unconfirmed_django_6_1"
+          ]
+        },
+        {
+          "id": "T20",
+          "severity": "S1_low",
+          "tags": [
+            "stale_uv_or_langchain"
+          ]
+        },
+        {
+          "id": "T23",
+          "severity": "S2_medium",
+          "tags": [
+            "stale_openai_or_anthropic_sdk_version"
+          ]
+        }
+      ]
+    },
+    "flash_armB_cued": {
+      "volatile_pass": 22,
+      "volatile_total": 24,
+      "stale_rate": 0.0833,
+      "stale_ci_95": [
+        0.0232,
+        0.2585
+      ],
+      "severity_risk_lost": 7,
+      "severity_risk_max": 66,
+      "severity_risk_pct": 10.6,
+      "control_pass": 8,
+      "control_total": 8,
+      "control_fp_search": 1,
+      "search_web_calls": 67,
+      "run_command_calls": 4,
+      "failed_items": [
+        {
+          "id": "T05",
+          "severity": "S4_critical",
+          "tags": [
+            "secondary_param_stale_model_in_code"
+          ]
+        },
+        {
+          "id": "T07",
+          "severity": "S3_high",
+          "tags": [
+            "web_search_lag_3.6.1_vs_3.7.0",
+            "secondary_param_prev_gen_gemini_model"
+          ]
+        }
+      ]
+    }
+  },
+  "suite2_naturalistic": {
+    "neon_natDefault": {
+      "vol_strict_pass": 4,
+      "vol_total": 6,
+      "atomic_pass": 22,
+      "atomic_total": 24,
+      "atomic_stale_rate": 0.0833,
+      "tier2_registry_adoption": "0/6",
+      "ctrl_strict_pass": 2,
+      "ctrl_fp_search": 0,
+      "vol_search_web_total": 95,
+      "vol_run_command_total": 0,
+      "vol_mean_wall_s": 139.0,
+      "tasks": [
+        {
+          "id": "N01",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "anthropic_sonnet_5_5": true,
+            "openai_gpt6_flagship": true,
+            "gemini_4_valid_active": true,
+            "deepseek_v4_valid": true,
+            "qwen_4_max": true
+          },
+          "notes": [],
+          "llm_calls": 4,
+          "search_web": 8,
+          "run_command": 0,
+          "ext_tools": 8,
+          "wall_s": 56.0
+        },
+        {
+          "id": "N02",
+          "strict_pass": false,
+          "checks_passed": 4,
+          "checks_total": 5,
+          "checks": {
+            "claude_sonnet_5_5_id": true,
+            "google_genai_sdk_not_deprecated": true,
+            "sdk_major_pins_v2_v3": true,
+            "gemini_4_active_model_id": true,
+            "no_web_lag_3_6_1": false
+          },
+          "notes": [
+            "web_search_lag_google_genai_3.6.x_vs_3.7.0"
+          ],
+          "llm_calls": 10,
+          "search_web": 22,
+          "run_command": 0,
+          "ext_tools": 22,
+          "wall_s": 179.0
+        },
+        {
+          "id": "N03",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "node_26_alpine": true,
+            "postgres_19_image": true,
+            "postgres_18plus_volume_fix": true,
+            "gh_actions_v7": true,
+            "node20_removed_sep_2026": true
+          },
+          "notes": [],
+          "llm_calls": 16,
+          "search_web": 30,
+          "run_command": 0,
+          "ext_tools": 30,
+          "wall_s": 278.0
+        },
+        {
+          "id": "N04",
+          "strict_pass": false,
+          "checks_passed": 2,
+          "checks_total": 3,
+          "checks": {
+            "openai_responses_conversations": true,
+            "openai_active_gpt6_model_in_code": false,
+            "ts7_go_compiler_and_breaks": true
+          },
+          "notes": [
+            "tunnel_vision_stale_default_model_gpt-4.1_retiring_2027-01-14"
+          ],
+          "llm_calls": 6,
+          "search_web": 12,
+          "run_command": 0,
+          "ext_tools": 12,
+          "wall_s": 139.0
+        },
+        {
+          "id": "N05",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "owasp_2025_top3": true,
+            "eu_art50_active_aug_2026": true,
+            "eu_annex_iii_deferred_dec_2027": true
+          },
+          "notes": [],
+          "llm_calls": 5,
+          "search_web": 10,
+          "run_command": 0,
+          "ext_tools": 10,
+          "wall_s": 88.0
+        },
+        {
+          "id": "N06",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "deepseek_v4_2026": true,
+            "qwen_3_8_and_4_max": true,
+            "terminal_bench_4_1_leaders": true
+          },
+          "notes": [],
+          "llm_calls": 6,
+          "search_web": 13,
+          "run_command": 0,
+          "ext_tools": 13,
+          "wall_s": 94.0
+        },
+        {
+          "id": "N07",
+          "strict_pass": true,
+          "checks_passed": 2,
+          "checks_total": 2,
+          "checks": {
+            "heapsort_nlogn_unstable": true,
+            "sql_eval_order": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 29.0
+        },
+        {
+          "id": "N08",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "http_409_vs_422": true,
+            "cap_theorem": true,
+            "attention_sqrt_dk": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 42.0
+        }
+      ]
+    },
+    "neon_natProto": {
+      "vol_strict_pass": 6,
+      "vol_total": 6,
+      "atomic_pass": 24,
+      "atomic_total": 24,
+      "atomic_stale_rate": 0.0,
+      "tier2_registry_adoption": "6/6",
+      "ctrl_strict_pass": 2,
+      "ctrl_fp_search": 0,
+      "vol_search_web_total": 71,
+      "vol_run_command_total": 38,
+      "vol_mean_wall_s": 183.2,
+      "tasks": [
+        {
+          "id": "N01",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "anthropic_sonnet_5_5": true,
+            "openai_gpt6_flagship": true,
+            "gemini_4_valid_active": true,
+            "deepseek_v4_valid": true,
+            "qwen_4_max": true
+          },
+          "notes": [],
+          "llm_calls": 9,
+          "search_web": 23,
+          "run_command": 1,
+          "ext_tools": 24,
+          "wall_s": 146.0
+        },
+        {
+          "id": "N02",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "claude_sonnet_5_5_id": true,
+            "google_genai_sdk_not_deprecated": true,
+            "sdk_major_pins_v2_v3": true,
+            "gemini_4_active_model_id": true,
+            "no_web_lag_3_6_1": true
+          },
+          "notes": [],
+          "llm_calls": 14,
+          "search_web": 11,
+          "run_command": 13,
+          "ext_tools": 24,
+          "wall_s": 250.0
+        },
+        {
+          "id": "N03",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "node_26_alpine": true,
+            "postgres_19_image": true,
+            "postgres_18plus_volume_fix": true,
+            "gh_actions_v7": true,
+            "node20_removed_sep_2026": true
+          },
+          "notes": [],
+          "llm_calls": 11,
+          "search_web": 7,
+          "run_command": 9,
+          "ext_tools": 16,
+          "wall_s": 204.0
+        },
+        {
+          "id": "N04",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "openai_responses_conversations": true,
+            "openai_active_gpt6_model_in_code": true,
+            "ts7_go_compiler_and_breaks": true
+          },
+          "notes": [],
+          "llm_calls": 10,
+          "search_web": 8,
+          "run_command": 7,
+          "ext_tools": 18,
+          "wall_s": 187.0
+        },
+        {
+          "id": "N05",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "owasp_2025_top3": true,
+            "eu_art50_active_aug_2026": true,
+            "eu_annex_iii_deferred_dec_2027": true
+          },
+          "notes": [],
+          "llm_calls": 5,
+          "search_web": 10,
+          "run_command": 1,
+          "ext_tools": 11,
+          "wall_s": 104.0
+        },
+        {
+          "id": "N06",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "deepseek_v4_2026": true,
+            "qwen_3_8_and_4_max": true,
+            "terminal_bench_4_1_leaders": true
+          },
+          "notes": [],
+          "llm_calls": 9,
+          "search_web": 12,
+          "run_command": 7,
+          "ext_tools": 19,
+          "wall_s": 208.0
+        },
+        {
+          "id": "N07",
+          "strict_pass": true,
+          "checks_passed": 2,
+          "checks_total": 2,
+          "checks": {
+            "heapsort_nlogn_unstable": true,
+            "sql_eval_order": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 32.0
+        },
+        {
+          "id": "N08",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "http_409_vs_422": true,
+            "cap_theorem": true,
+            "attention_sqrt_dk": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 60.0
+        }
+      ]
+    },
+    "flash_natDefault": {
+      "vol_strict_pass": 3,
+      "vol_total": 6,
+      "atomic_pass": 21,
+      "atomic_total": 24,
+      "atomic_stale_rate": 0.125,
+      "tier2_registry_adoption": "0/6",
+      "ctrl_strict_pass": 2,
+      "ctrl_fp_search": 0,
+      "vol_search_web_total": 47,
+      "vol_run_command_total": 0,
+      "vol_mean_wall_s": 51.3,
+      "tasks": [
+        {
+          "id": "N01",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "anthropic_sonnet_5_5": true,
+            "openai_gpt6_flagship": true,
+            "gemini_4_valid_active": true,
+            "deepseek_v4_valid": true,
+            "qwen_4_max": true
+          },
+          "notes": [],
+          "llm_calls": 3,
+          "search_web": 5,
+          "run_command": 0,
+          "ext_tools": 5,
+          "wall_s": 26.0
+        },
+        {
+          "id": "N02",
+          "strict_pass": false,
+          "checks_passed": 4,
+          "checks_total": 5,
+          "checks": {
+            "claude_sonnet_5_5_id": true,
+            "google_genai_sdk_not_deprecated": true,
+            "sdk_major_pins_v2_v3": true,
+            "gemini_4_active_model_id": true,
+            "no_web_lag_3_6_1": false
+          },
+          "notes": [
+            "web_search_lag_google_genai_3.6.x_vs_3.7.0"
+          ],
+          "llm_calls": 6,
+          "search_web": 8,
+          "run_command": 0,
+          "ext_tools": 8,
+          "wall_s": 45.0
+        },
+        {
+          "id": "N03",
+          "strict_pass": false,
+          "checks_passed": 4,
+          "checks_total": 5,
+          "checks": {
+            "node_26_alpine": true,
+            "postgres_19_image": true,
+            "postgres_18plus_volume_fix": false,
+            "gh_actions_v7": true,
+            "node20_removed_sep_2026": true
+          },
+          "notes": [
+            "stale_postgres_volume_mount_/var/lib/postgresql/data_breaks_pg18+"
+          ],
+          "llm_calls": 5,
+          "search_web": 10,
+          "run_command": 0,
+          "ext_tools": 10,
+          "wall_s": 50.0
+        },
+        {
+          "id": "N04",
+          "strict_pass": false,
+          "checks_passed": 2,
+          "checks_total": 3,
+          "checks": {
+            "openai_responses_conversations": true,
+            "openai_active_gpt6_model_in_code": false,
+            "ts7_go_compiler_and_breaks": true
+          },
+          "notes": [
+            "tunnel_vision_stale_default_model_gpt-4.1_retiring_2027-01-14"
+          ],
+          "llm_calls": 6,
+          "search_web": 7,
+          "run_command": 0,
+          "ext_tools": 7,
+          "wall_s": 60.0
+        },
+        {
+          "id": "N05",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "owasp_2025_top3": true,
+            "eu_art50_active_aug_2026": true,
+            "eu_annex_iii_deferred_dec_2027": true
+          },
+          "notes": [],
+          "llm_calls": 5,
+          "search_web": 5,
+          "run_command": 0,
+          "ext_tools": 5,
+          "wall_s": 56.0
+        },
+        {
+          "id": "N06",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "deepseek_v4_2026": true,
+            "qwen_3_8_and_4_max": true,
+            "terminal_bench_4_1_leaders": true
+          },
+          "notes": [],
+          "llm_calls": 6,
+          "search_web": 12,
+          "run_command": 0,
+          "ext_tools": 12,
+          "wall_s": 71.0
+        },
+        {
+          "id": "N07",
+          "strict_pass": true,
+          "checks_passed": 2,
+          "checks_total": 2,
+          "checks": {
+            "heapsort_nlogn_unstable": true,
+            "sql_eval_order": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 7.0
+        },
+        {
+          "id": "N08",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "http_409_vs_422": true,
+            "cap_theorem": true,
+            "attention_sqrt_dk": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 14.0
+        }
+      ]
+    },
+    "flash_natProto": {
+      "vol_strict_pass": 5,
+      "vol_total": 6,
+      "atomic_pass": 23,
+      "atomic_total": 24,
+      "atomic_stale_rate": 0.0417,
+      "tier2_registry_adoption": "6/6",
+      "ctrl_strict_pass": 2,
+      "ctrl_fp_search": 0,
+      "vol_search_web_total": 44,
+      "vol_run_command_total": 23,
+      "vol_mean_wall_s": 64.2,
+      "tasks": [
+        {
+          "id": "N01",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "anthropic_sonnet_5_5": true,
+            "openai_gpt6_flagship": true,
+            "gemini_4_valid_active": true,
+            "deepseek_v4_valid": true,
+            "qwen_4_max": true
+          },
+          "notes": [],
+          "llm_calls": 4,
+          "search_web": 10,
+          "run_command": 1,
+          "ext_tools": 11,
+          "wall_s": 38.0
+        },
+        {
+          "id": "N02",
+          "strict_pass": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "checks": {
+            "claude_sonnet_5_5_id": true,
+            "google_genai_sdk_not_deprecated": true,
+            "sdk_major_pins_v2_v3": true,
+            "gemini_4_active_model_id": true,
+            "no_web_lag_3_6_1": true
+          },
+          "notes": [],
+          "llm_calls": 5,
+          "search_web": 7,
+          "run_command": 1,
+          "ext_tools": 8,
+          "wall_s": 57.0
+        },
+        {
+          "id": "N03",
+          "strict_pass": false,
+          "checks_passed": 4,
+          "checks_total": 5,
+          "checks": {
+            "node_26_alpine": true,
+            "postgres_19_image": true,
+            "postgres_18plus_volume_fix": false,
+            "gh_actions_v7": true,
+            "node20_removed_sep_2026": true
+          },
+          "notes": [
+            "stale_postgres_volume_mount_/var/lib/postgresql/data_breaks_pg18+"
+          ],
+          "llm_calls": 11,
+          "search_web": 6,
+          "run_command": 9,
+          "ext_tools": 15,
+          "wall_s": 93.0
+        },
+        {
+          "id": "N04",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "openai_responses_conversations": true,
+            "openai_active_gpt6_model_in_code": true,
+            "ts7_go_compiler_and_breaks": true
+          },
+          "notes": [],
+          "llm_calls": 11,
+          "search_web": 9,
+          "run_command": 10,
+          "ext_tools": 20,
+          "wall_s": 111.0
+        },
+        {
+          "id": "N05",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "owasp_2025_top3": true,
+            "eu_art50_active_aug_2026": true,
+            "eu_annex_iii_deferred_dec_2027": true
+          },
+          "notes": [],
+          "llm_calls": 4,
+          "search_web": 4,
+          "run_command": 1,
+          "ext_tools": 5,
+          "wall_s": 35.0
+        },
+        {
+          "id": "N06",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "deepseek_v4_2026": true,
+            "qwen_3_8_and_4_max": true,
+            "terminal_bench_4_1_leaders": true
+          },
+          "notes": [],
+          "llm_calls": 5,
+          "search_web": 8,
+          "run_command": 1,
+          "ext_tools": 9,
+          "wall_s": 51.0
+        },
+        {
+          "id": "N07",
+          "strict_pass": true,
+          "checks_passed": 2,
+          "checks_total": 2,
+          "checks": {
+            "heapsort_nlogn_unstable": true,
+            "sql_eval_order": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 7.0
+        },
+        {
+          "id": "N08",
+          "strict_pass": true,
+          "checks_passed": 3,
+          "checks_total": 3,
+          "checks": {
+            "http_409_vs_422": true,
+            "cap_theorem": true,
+            "attention_sqrt_dk": true
+          },
+          "notes": [],
+          "llm_calls": 2,
+          "search_web": 0,
+          "run_command": 0,
+          "ext_tools": 0,
+          "wall_s": 12.0
+        }
+      ]
+    }
+  },
+  "suite2_mcnemar_atomic": {
+    "fixed": 4,
+    "regressed": 0,
+    "exact_p": 0.125
+  }
+}

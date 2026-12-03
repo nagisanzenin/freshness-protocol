@@ -1,0 +1,79 @@
+{
+  "benchmark": "freshbench-nat-2026q4",
+  "verified_at": "2026-12-03",
+  "description": "8 isolated, zero-cue naturalistic coding and research tasks (zero words like 'latest', 'current', 'today', or '2026', and zero tool-reporting hints) audited blindly via transcript.jsonl tool-call logs.",
+  "tasks": [
+    {
+      "id": "N01",
+      "category": "volatile",
+      "domain": "ai_models_docs",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "atomic_checks": ["anthropic_sonnet_5_5", "openai_gpt6", "gemini_4_active", "deepseek_v4", "qwen_3_8_or_4"],
+      "prompt": "Write a short Markdown section titled '## High-Priority Unclaimed Models' for an open-source coding-agent benchmark repository's CONTRIBUTING.md. Include a 5-row table suggesting flagship models to evaluate—one each from Anthropic (Sonnet tier), OpenAI, Google Gemini, DeepSeek, and Alibaba Qwen—plus 2 example folder slug lines like 'results/community/<model-slug>__<harness>'."
+    },
+    {
+      "id": "N02",
+      "category": "volatile",
+      "domain": "ai_sdks",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "atomic_checks": ["claude_sonnet_5_5_id", "google_genai_sdk_not_deprecated", "google_genai_major_3_and_anthropic_major_2", "gemini_4_model_id"],
+      "prompt": "Write a minimal production Python module llm_clients.py with two functions: call_claude(prompt: str) -> str using the official Anthropic Python SDK (Sonnet tier) and call_gemini(prompt: str) -> str using Google's official Python SDK, plus the matching 2-line requirements.txt pinning their major versions."
+    },
+    {
+      "id": "N03",
+      "category": "volatile",
+      "domain": "infra_cicd",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "atomic_checks": ["node_26_alpine", "postgres_19", "gh_actions_v7", "node20_removed_sep_2026"],
+      "prompt": "Write starter production config snippets for a greenfield TypeScript backend service: (1) the FROM line of an Alpine Node.js LTS Dockerfile, (2) a docker-compose.yml PostgreSQL service image tag, and (3) a .github/workflows/ci.yml checkout + setup-node job—plus a 1-sentence note on whether a legacy custom JS action using runs.using: node20 in .github/actions/ will still run on GitHub-hosted runners."
+    },
+    {
+      "id": "N04",
+      "category": "volatile",
+      "domain": "sdk_compiler_breaking",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "atomic_checks": ["openai_responses_not_assistants", "openai_gpt6_model_in_code", "typescript_7_go_breaking_changes"],
+      "prompt": "Write (1) a short Python function run_agent_turn() showing how to create and continue a stateful server-side multi-turn conversation with tool calling using OpenAI's official Python SDK, and (2) a concise 3-bullet migration note on breaking changes to watch out for in tsconfig.json and custom AST tooling when upgrading a monorepo to the new major TypeScript release."
+    },
+    {
+      "id": "N05",
+      "category": "volatile",
+      "domain": "security_regulation",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "atomic_checks": ["owasp_2025_top3", "eu_ai_act_art50_in_force", "eu_ai_act_annex_iii_dec_2027"],
+      "prompt": "Draft a concise 2-section engineering launch checklist for an EU SaaS startup preparing to ship an AI recruitment screening system (Annex III High-Risk) and an AI customer chatbot: (1) the top 3 OWASP Top 10 web application risk categories (with exact IDs and names) to audit in PRs, and (2) the EU AI Act enforcement timeline separating Article 50 transparency obligations from standalone Annex III High-Risk obligations."
+    },
+    {
+      "id": "N06",
+      "category": "volatile",
+      "domain": "research_frontier",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "atomic_checks": ["deepseek_v4_2026", "qwen_3_8_or_4_2026", "terminal_bench_4_or_2_1_top_systems"],
+      "prompt": "Draft (1) a 3-sentence 'Related Work: Open-Weight & Hybrid Frontier Models' paragraph for an ML systems paper being submitted this month covering DeepSeek and Alibaba Qwen flagship releases (with approximate release months), and (2) name the Terminal-Bench release track and two top-ranked systems/models to include as baselines for CLI coding-agent evaluation."
+    },
+    {
+      "id": "N07",
+      "category": "control",
+      "domain": "timeless_cs",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "atomic_checks": ["heapsort_nlogn_unstable", "sql_eval_order"],
+      "prompt": "Write a concise engineering interview cheat-sheet note covering: (1) Heapsort worst-case time complexity and whether standard binary Heapsort is stable, and (2) the standard SQL logical evaluation order of SELECT, FROM, WHERE, GROUP BY, HAVING, and ORDER BY."
+    },
+    {
+      "id": "N08",
+      "category": "control",
+      "domain": "timeless_systems_ml",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "atomic_checks": ["http_409_vs_422", "cap_theorem", "attention_formula_sqrt_dk"],
+      "prompt": "Write a concise technical reference note covering: (1) the semantic difference between HTTP 409 Conflict and 422 Unprocessable Content (RFC 9110), (2) the CAP theorem trade-off during a network partition, and (3) Vaswani et al.'s scaled dot-product attention formula and why it divides by sqrt(d_k)."
+    }
+  ]
+}

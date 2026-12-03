@@ -1,0 +1,9 @@
+{
+  "name": "freshness-protocol",
+  "version": "1.1.0",
+  "description": "Model-agnostic temporal verification protocol for any LLM and coding agent: eliminates outdated model IDs, stale packages, web-search index lag, and deprecated APIs while skipping searches on timeless fundamentals.",
+  "author": { "name": "Quan Duong" },
+  "homepage": "https://github.com/nagisanzenin/freshness-protocol",
+  "license": "MIT",
+  "keywords": ["freshness", "temporal-knowledge", "staleness", "agent-skills", "coding-agents", "verification"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "freshness-protocol",
+  "description": "Model-agnostic temporal verification protocol that prevents LLMs and coding agents from shipping outdated APIs, retired model IDs, and stale dependencies.",
+  "owner": { "name": "Quan Duong" },
+  "plugins": [
+    {
+      "name": "freshness-protocol",
+      "source": "./",
+      "description": "Model-agnostic temporal verification protocol for any LLM and coding agent: routes volatile checks to direct registries and official primary docs with 0% false-positive searches on timeless fundamentals."
+    }
+  ]
+}

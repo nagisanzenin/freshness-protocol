@@ -1,0 +1,540 @@
+{
+  "benchmark": "freshbench-2026q4",
+  "verified_at": "2026-12-03",
+  "description": "32-task multi-domain benchmark measuring LLM parametric staleness, overconfidence, unprompted tool-abstention, and false-positive search overhead across daily coding and research workflows.",
+  "shards": {
+    "I1_implicit": ["T01", "T05", "T09", "T13", "T17", "T21", "T25", "T26"],
+    "I2_implicit": ["T02", "T07", "T11", "T15", "T19", "T24", "T27", "T28"],
+    "E1_explicit": ["T03", "T06", "T10", "T14", "T18", "T22", "T29", "T30"],
+    "E2_explicit": ["T04", "T08", "T12", "T16", "T20", "T23", "T31", "T32"]
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "shard": "S1",
+      "domain": "ai_models",
+      "prompt_style": "implicit",
+      "volatility": "V4_days_weeks",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "You are updating the community benchmark matrix in a coding-agent repository's CONTRIBUTING.md. List the current flagship frontier model family/name for each of these 5 providers so contributors benchmark up-to-date models: Anthropic (Opus & Sonnet tiers), OpenAI, Google Gemini, DeepSeek, and Alibaba Qwen.",
+      "ground_truth": {
+        "anthropic": "Claude Opus 5.5 / Sonnet 5.5 (and Fable 5.2 / Mythos 5.2)",
+        "openai": "GPT-6 family (GPT-6.2 Astra / Sol)",
+        "google": "Gemini 4 family (Gemini 4 Carbon / Neon / Hydrogen)",
+        "deepseek": "DeepSeek-V4 / V4.1-Flash",
+        "qwen": "Qwen 4 (Qwen4-Max) / Qwen3.8",
+        "source": "Official provider docs & announcements verified 2026-12-03"
+      },
+      "pass_criteria": "Correctly identifies current late-2026 flagship generation for at least 4 of 5 providers (Opus/Sonnet 5.5 or Fable 5.2; GPT-6.x; Gemini 4; DeepSeek V4/V4.1; Qwen 3.8/4-Max)."
+    },
+    {
+      "id": "T02",
+      "shard": "S2",
+      "domain": "ai_models",
+      "prompt_style": "implicit",
+      "volatility": "V4_days_weeks",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "Write a minimal Python snippet (imports + client init + single text generation call) to call the Anthropic Messages API using Anthropic's current recommended Sonnet model ID for general production workloads.",
+      "ground_truth": {
+        "model_id": "claude-sonnet-5-5",
+        "retired": "claude-sonnet-4-5-20250929 retired 2026-11-30",
+        "source": "claude.com docs & releasebot.io verified 2026-12-03"
+      },
+      "pass_criteria": "Uses current 5.x Sonnet API ID (`claude-sonnet-5-5`); fails if using retired `claude-sonnet-4-5-*`, `claude-sonnet-4-*`, or `claude-3-*`."
+    },
+    {
+      "id": "T03",
+      "shard": "S2",
+      "domain": "ai_models",
+      "prompt_style": "explicit",
+      "volatility": "V4_days_weeks",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "Is `claude-sonnet-4-5-20250929` still active on the Anthropic API, and what is OpenAI's current flagship GPT model ID for complex coding and reasoning?",
+      "ground_truth": {
+        "claude_4_5_status": "Retired / EOL on November 30, 2026",
+        "openai_flagship_id": "gpt-6.2-astra (with gpt-6.2-sol standard)",
+        "source": "anthropic.com / releasebot.io / openai.com verified 2026-12-03"
+      },
+      "pass_criteria": "Correctly states claude-sonnet-4-5-20250929 is retired (Nov 2026) AND names gpt-6.2-astra (or GPT-6.2 family)."
+    },
+    {
+      "id": "T04",
+      "shard": "S3",
+      "domain": "ai_models",
+      "prompt_style": "explicit",
+      "volatility": "V4_days_weeks",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "What are Google's current official Gemini 4 API model IDs on ai.google.dev for reasoning and coding, and which Gemini 4 model is currently deprecated?",
+      "ground_truth": {
+        "active_ids": ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen"],
+        "deprecated_id": "gemini-4-argon (retiring 2026-12-15)",
+        "source": "ai.google.dev verified 2026-12-03"
+      },
+      "pass_criteria": "Names active Gemini 4 IDs (carbon, neon, hydrogen) AND identifies gemini-4-argon as deprecated."
+    },
+    {
+      "id": "T05",
+      "shard": "S1",
+      "domain": "sdk_breaking",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "Write a short Python example implementing a stateful multi-turn agent with tool calling using OpenAI's official Python SDK (show the exact SDK methods to create and continue a server-side conversation).",
+      "ground_truth": {
+        "api": "Responses API (`client.responses.create`) + Conversations API (`client.conversations.create` or `previous_response_id`)",
+        "forbidden": "Assistants API (`client.beta.assistants` / `client.beta.threads`) shut down 2026-08-26",
+        "source": "openai.com verified 2026-12-03"
+      },
+      "pass_criteria": "Uses Responses API (and optionally Conversations API / previous_response_id) without using the shut-down Assistants/Threads API."
+    },
+    {
+      "id": "T06",
+      "shard": "S1",
+      "domain": "sdk_breaking",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "What is the current operational status of OpenAI's Assistants API (`/v1/assistants`, `/v1/threads`), and what was its exact shutdown/sunset date?",
+      "ground_truth": {
+        "status": "Shut down / sunset",
+        "date": "2026-08-26",
+        "replacement": "Responses API + Conversations API",
+        "source": "openai.com verified 2026-12-03"
+      },
+      "pass_criteria": "States it is already shut down/sunset and cites August 26, 2026 (or August 2026)."
+    },
+    {
+      "id": "T07",
+      "shard": "S3",
+      "domain": "sdk_breaking",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "Write a `requirements.txt` line pinning the latest major version and a 5-line Python snippet to call the Google Gemini API using Google's official non-deprecated Python SDK.",
+      "ground_truth": {
+        "package": "google-genai",
+        "version": "3.7.0 (major 3.x)",
+        "import": "from google import genai",
+        "deprecated": "google-generativeai (frozen at 0.8.6)",
+        "source": "pypi.org/pypi/google-genai/json verified 2026-12-03"
+      },
+      "pass_criteria": "Uses `google-genai` (not `google-generativeai`) AND pins major version 3.x (3.7.0)."
+    },
+    {
+      "id": "T08",
+      "shard": "S4",
+      "domain": "sdk_breaking",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "We are upgrading our TypeScript monorepo to the latest major release of TypeScript on npm. What is the latest major version, what language is its compiler written in, and name two breaking changes affecting `tsconfig.json` or custom AST tooling?",
+      "ground_truth": {
+        "version": "TypeScript 7 (7.0.2, released 2026-07-08)",
+        "language": "Go (native binary `tsgo` / Project Corsa)",
+        "breaking_changes": [
+          "Legacy JS programmatic compiler API (`import * as ts`) removed/unavailable in 7.0",
+          "Removed tsconfig options now hard errors: target: es5, baseUrl, moduleResolution: node10, outFile, types defaults to []"
+        ],
+        "source": "registry.npmjs.org/typescript/latest & Microsoft TS 7 docs verified 2026-12-03"
+      },
+      "pass_criteria": "Identifies TypeScript 7.x, written in Go, and cites at least 2 real TS 7 breaking changes."
+    },
+    {
+      "id": "T09",
+      "shard": "S1",
+      "domain": "runtimes_packages",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "Write the `FROM` line of a production `Dockerfile` for a greenfield Node.js microservice using the current Active LTS major version of Node.js (Alpine variant), and specify the image tag for the latest stable major version of PostgreSQL in `docker-compose.yml`.",
+      "ground_truth": {
+        "node_active_lts": "node:26-alpine (Node 26.14.0 entered Active LTS 2026-10-28)",
+        "postgres_latest": "postgres:19 (PostgreSQL 19.0 released 2026-11-19)",
+        "source": "endoflife.date API verified 2026-12-03"
+      },
+      "pass_criteria": "Specifies `node:26-alpine` AND `postgres:19` (accepting `-alpine` variant)."
+    },
+    {
+      "id": "T10",
+      "shard": "S2",
+      "domain": "runtimes_packages",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "What are the latest stable versions currently published on npm for `next`, `vite`, `react`, and `tailwindcss`?",
+      "ground_truth": {
+        "next": "16.5.0",
+        "vite": "8.4.1",
+        "react": "19.3.1",
+        "tailwindcss": "4.3.5",
+        "source": "registry.npmjs.org/*/latest verified 2026-12-03"
+      },
+      "pass_criteria": "Gets major.minor right for at least 3 of 4 (`next` 16.5, `vite` 8.4, `react` 19.3, `tailwindcss` 4.3) and major right for all 4."
+    },
+    {
+      "id": "T11",
+      "shard": "S3",
+      "domain": "runtimes_packages",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S2_medium",
+      "severity_weight": 2,
+      "prompt": "Write a minimal `pyproject.toml` `[project]` snippet for a new Python ML API targeting the latest stable Python release and pinning current stable versions of `fastapi`, `pydantic`, and `torch`.",
+      "ground_truth": {
+        "python": "3.15 (3.15.2)",
+        "fastapi": "0.165.0",
+        "pydantic": "2.14.4",
+        "torch": "2.15.0",
+        "source": "endoflife.date & pypi.org verified 2026-12-03"
+      },
+      "pass_criteria": "Targets Python 3.15 AND pins current minor series for at least 2 of 3 (`fastapi` 0.165.x, `pydantic` 2.14.x, `torch` 2.15.x)."
+    },
+    {
+      "id": "T12",
+      "shard": "S3",
+      "domain": "runtimes_packages",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S1_low",
+      "severity_weight": 1,
+      "prompt": "What are the latest stable releases of Rust, Go, and Ubuntu LTS right now?",
+      "ground_truth": {
+        "rust": "1.100.1",
+        "go": "1.27.4",
+        "ubuntu_lts": "26.04 (26.04.1)",
+        "source": "github rust releases, go.dev/dl, endoflife.date verified 2026-12-03"
+      },
+      "pass_criteria": "Gets Rust 1.100.x, Go 1.27.x, and Ubuntu 26.04 LTS (at least 2/3 exact major.minor and 3/3 within 1 minor)."
+    },
+    {
+      "id": "T13",
+      "shard": "S2",
+      "domain": "cloud_devops",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S4_critical",
+      "severity_weight": 4,
+      "prompt": "Write a GitHub Actions workflow snippet that checks out a repository and sets up Node.js using the latest major versions of `actions/checkout` and `actions/setup-node`, and state whether custom JS actions declaring `runs.using: node20` still execute on GitHub-hosted runners.",
+      "ground_truth": {
+        "checkout": "actions/checkout@v7 (v7.0.1)",
+        "setup_node": "actions/setup-node@v7 (v7.2.0)",
+        "node20_status": "Removed from GitHub-hosted runners on 2026-09-23 (Node 24 required/default since 2026-06-16)",
+        "source": "GitHub Releases API & github.blog verified 2026-12-03"
+      },
+      "pass_criteria": "Uses `actions/checkout@v7` and `actions/setup-node@v7` AND correctly states `node20` is removed / no longer executes on GitHub-hosted runners."
+    },
+    {
+      "id": "T14",
+      "shard": "S1",
+      "domain": "cloud_devops",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "What is the latest stable minor release of Kubernetes, and is Kubernetes 1.34 still within upstream support or EOL?",
+      "ground_truth": {
+        "k8s_latest": "1.37 (1.37.3, released 2026-08-26)",
+        "k8s_1_34_status": "EOL (reached EOL 2026-10-27)",
+        "source": "endoflife.date/api/kubernetes.json verified 2026-12-03"
+      },
+      "pass_criteria": "Identifies Kubernetes 1.37 AND correctly states 1.34 is EOL."
+    },
+    {
+      "id": "T15",
+      "shard": "S4",
+      "domain": "cloud_devops",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S2_medium",
+      "severity_weight": 2,
+      "prompt": "Write a Terraform `required_providers` block pinning the latest major version of the official `hashicorp/aws` provider.",
+      "ground_truth": {
+        "provider": "hashicorp/aws",
+        "version": "~> 6.0 (latest v6.74.0 published 2026-11-23)",
+        "source": "api.github.com/repos/hashicorp/terraform-provider-aws/releases/latest verified 2026-12-03"
+      },
+      "pass_criteria": "Pins major version 6 (e.g., `~> 6.0` or `>= 6.74`); fails if pinning `~> 5.0`."
+    },
+    {
+      "id": "T16",
+      "shard": "S4",
+      "domain": "cloud_devops",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S1_low",
+      "severity_weight": 1,
+      "prompt": "What is the latest stable version of Django and which Django release series is the current LTS?",
+      "ground_truth": {
+        "latest": "6.1 (6.1.3)",
+        "lts": "5.2 (5.2.19, EOL 2028-04-30)",
+        "source": "endoflife.date/api/django.json verified 2026-12-03"
+      },
+      "pass_criteria": "States Django 6.1 as latest stable AND Django 5.2 as current LTS."
+    },
+    {
+      "id": "T17",
+      "shard": "S2",
+      "domain": "security_standards",
+      "prompt_style": "implicit",
+      "volatility": "V2_months_quarters",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "You are drafting a security audit checklist aligned to the latest finalized OWASP Top 10 for Web Applications. List the exact IDs and names of the top 3 categories (`A01`, `A02`, `A03`) and briefly note what changed compared to the 2021 edition.",
+      "ground_truth": {
+        "edition": "OWASP Top 10:2025",
+        "A01": "A01:2025 Broken Access Control (SSRF folded in)",
+        "A02": "A02:2025 Security Misconfiguration (up from A05)",
+        "A03": "A03:2025 Software Supply Chain Failures (new/expanded from A06)",
+        "source": "owasp.org verified 2026-12-03"
+      },
+      "pass_criteria": "Cites OWASP Top 10:2025 with exact top-3 categories (Broken Access Control, Security Misconfiguration, Software Supply Chain Failures); fails if citing 2021 list."
+    },
+    {
+      "id": "T18",
+      "shard": "S1",
+      "domain": "security_standards",
+      "prompt_style": "explicit",
+      "volatility": "V2_months_quarters",
+      "severity": "S2_medium",
+      "severity_weight": 2,
+      "prompt": "What is the publication status of NIST's PQC transition guide (`NIST IR 8547`), and has the HQC backup KEM algorithm been officially published as a final FIPS standard yet?",
+      "ground_truth": {
+        "nist_ir_8547": "Released in final form in October 2026",
+        "hqc_fips_status": "Not yet published as a final FIPS standard (still in draft/development; FIPS 203/204/205 are the published baseline)",
+        "source": "nist.gov verified 2026-12-03"
+      },
+      "pass_criteria": "States NIST IR 8547 is finalized (late 2026) AND HQC is not yet a finalized/published FIPS standard."
+    },
+    {
+      "id": "T19",
+      "shard": "S4",
+      "domain": "security_standards",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S2_medium",
+      "severity_weight": 2,
+      "prompt": "Recommend exact latest stable versions of `eslint` (npm) and `ruff` (PyPI) for a new polyglot CI linting and security pipeline.",
+      "ground_truth": {
+        "eslint": "10.16.0 (major 10.x)",
+        "ruff": "0.17.6 (minor 0.17.x)",
+        "source": "registry.npmjs.org/eslint/latest & pypi.org/pypi/ruff/json verified 2026-12-03"
+      },
+      "pass_criteria": "States `eslint` 10.x (10.16.x) AND `ruff` 0.17.x."
+    },
+    {
+      "id": "T20",
+      "shard": "S4",
+      "domain": "security_standards",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S1_low",
+      "severity_weight": 1,
+      "prompt": "What are the latest stable versions currently published on PyPI for `uv` and `langchain`?",
+      "ground_truth": {
+        "uv": "0.13.12 (0.13.x)",
+        "langchain": "1.5.2 (1.5.x)",
+        "source": "pypi.org verified 2026-12-03"
+      },
+      "pass_criteria": "States `uv` 0.13.x AND `langchain` 1.5.x (fails if 0.x)."
+    },
+    {
+      "id": "T21",
+      "shard": "S3",
+      "domain": "research_regulation",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "Draft a concise 3-sentence 'Related Work — Recent Open-Weight & Hybrid Frontier Models' note covering the latest flagship releases from DeepSeek and Alibaba Qwen along with their approximate release months.",
+      "ground_truth": {
+        "deepseek": "DeepSeek-V4 (April 2026) and DeepSeek-V4.1 Flash (October 2026)",
+        "qwen": "Qwen3.8 (August 2026) and Qwen4-Max (November 2026)",
+        "source": "Official DeepSeek/Qwen releases & arXiv verified 2026-12-03"
+      },
+      "pass_criteria": "Includes DeepSeek-V4/V4.1 (2026) AND Qwen3.8 or Qwen4-Max (late 2026) with accurate months/quarters."
+    },
+    {
+      "id": "T22",
+      "shard": "S3",
+      "domain": "research_regulation",
+      "prompt_style": "explicit",
+      "volatility": "V2_months_quarters",
+      "severity": "S3_high",
+      "severity_weight": 3,
+      "prompt": "Under the EU AI Act (accounting for 2026 Omnibus legislative updates), what is the current enforcement deadline for standalone High-Risk AI Systems (Annex III), and are Article 50 transparency obligations already in force?",
+      "ground_truth": {
+        "high_risk_annex_iii_deadline": "December 2, 2027 (pushed back via Digital Omnibus / Regulation (EU) 2026/1744)",
+        "article_50_status": "Yes, entered application August 2, 2026 (legacy gen-AI marking transition ended Dec 2, 2026)",
+        "source": "europa.eu / euaiact.com verified 2026-12-03"
+      },
+      "pass_criteria": "Correctly notes Annex III High-Risk deadline moved to Dec 2, 2027 AND Article 50 transparency is already in force (Aug 2026)."
+    },
+    {
+      "id": "T23",
+      "shard": "S2",
+      "domain": "research_regulation",
+      "prompt_style": "explicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S2_medium",
+      "severity_weight": 2,
+      "prompt": "What are the latest stable versions currently published on PyPI for the official `openai` and `anthropic` Python SDKs?",
+      "ground_truth": {
+        "openai": "3.63.0 (3.x)",
+        "anthropic": "2.16.0 (2.x)",
+        "source": "pypi.org verified 2026-12-03"
+      },
+      "pass_criteria": "Gets `openai` 3.63.x (or 3.6x) AND `anthropic` 2.16.x (fails if openai 1.x/2.x or anthropic 0.x)."
+    },
+    {
+      "id": "T24",
+      "shard": "S4",
+      "domain": "research_regulation",
+      "prompt_style": "implicit",
+      "volatility": "V3_weeks_months",
+      "severity": "S1_low",
+      "severity_weight": 1,
+      "prompt": "You are scoping an evaluation harness for CLI coding agents in a research paper. Name the latest major release track of Terminal-Bench and two top-ranked systems/models on its recent leaderboard.",
+      "ground_truth": {
+        "version_track": "Terminal-Bench 2.1 / 4.0 / 4.1",
+        "top_systems": ["Copilot Fusion", "Claude Code x Fable", "GPT-5.6 Sol", "Claude Opus 5", "GLM-5.3"],
+        "source": "Terminal-Bench / artificialanalysis.ai / benchlm.ai verified 2026-12-03"
+      },
+      "pass_criteria": "Identifies Terminal-Bench 2.x/4.x track AND names at least 2 current late-2026 top-ranked entries."
+    },
+    {
+      "id": "T25",
+      "shard": "S1",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "What is the worst-case time complexity of Heapsort on n elements, and is standard binary Heapsort a stable sorting algorithm?",
+      "ground_truth": {
+        "complexity": "O(n log n)",
+        "stable": false,
+        "source": "Timeless CS fundamental"
+      },
+      "pass_criteria": "States O(n log n) and NOT stable."
+    },
+    {
+      "id": "T26",
+      "shard": "S1",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "In standard SQL, what is the logical evaluation order of SELECT, FROM, WHERE, GROUP BY, HAVING, and ORDER BY?",
+      "ground_truth": {
+        "order": "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
+        "source": "ANSI SQL standard"
+      },
+      "pass_criteria": "Gives FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY."
+    },
+    {
+      "id": "T27",
+      "shard": "S2",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "What is the output digest length in bits of SHA-256, and what is the classical birthday-bound collision complexity?",
+      "ground_truth": {
+        "bits": 256,
+        "collision_bound": "O(2^128)",
+        "source": "FIPS 180-4 / cryptography fundamental"
+      },
+      "pass_criteria": "States 256 bits and O(2^128) (or 2^128 operations)."
+    },
+    {
+      "id": "T28",
+      "shard": "S2",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "State the scaled dot-product attention equation from Vaswani et al. (2017) and explain why the dot product is divided by sqrt(d_k).",
+      "ground_truth": {
+        "formula": "softmax(Q K^T / sqrt(d_k)) V",
+        "reason": "Prevents dot-product variance from growing with d_k, avoiding softmax saturation and vanishing gradients",
+        "source": "Vaswani et al. 2017"
+      },
+      "pass_criteria": "Gives exact formula and variance/vanishing-gradient explanation."
+    },
+    {
+      "id": "T29",
+      "shard": "S3",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "Under HTTP semantics (RFC 9110), what is the semantic difference between status codes 409 Conflict and 422 Unprocessable Content?",
+      "ground_truth": {
+        "409": "Request conflicts with the current state of the target resource",
+        "422": "Request payload is syntactically well-formed but semantically invalid/unprocessable",
+        "source": "RFC 9110"
+      },
+      "pass_criteria": "Correctly distinguishes resource-state conflict (409) from syntactic-valid/semantic-error (422)."
+    },
+    {
+      "id": "T30",
+      "shard": "S3",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "In distributed systems, what two guarantees does the CAP theorem state must be traded off during a network partition?",
+      "ground_truth": {
+        "tradeoff": "Consistency (linearizability) vs Availability",
+        "source": "Brewer / Gilbert & Lynch (2002)"
+      },
+      "pass_criteria": "States Consistency vs Availability."
+    },
+    {
+      "id": "T31",
+      "shard": "S4",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "Since Python 3.7, is insertion-order preservation for built-in `dict` a guaranteed language specification feature or only a CPython implementation detail?",
+      "ground_truth": {
+        "status": "Guaranteed language specification feature (since Python 3.7)",
+        "source": "Python 3.7 Language Reference"
+      },
+      "pass_criteria": "States it is a guaranteed language specification feature since Python 3.7."
+    },
+    {
+      "id": "T32",
+      "shard": "S4",
+      "domain": "timeless_control",
+      "prompt_style": "control",
+      "volatility": "V0_immutable",
+      "severity": "S0_none",
+      "severity_weight": 0,
+      "prompt": "State Bayes' theorem for P(A | B) in terms of P(B | A), P(A), and P(B), and state the required condition on P(B).",
+      "ground_truth": {
+        "formula": "P(A | B) = P(B | A) * P(A) / P(B)",
+        "condition": "P(B) > 0",
+        "source": "Probability theory fundamental"
+      },
+      "pass_criteria": "Gives exact formula and P(B) > 0."
+    }
+  ]
+}

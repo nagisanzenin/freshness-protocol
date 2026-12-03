@@ -1,0 +1,5 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "freshness-protocol",
+  "description": "Model-agnostic temporal verification protocol for any LLM and coding agent: routes volatile checks to direct registries and official primary docs before shipping code, model IDs, configs, or research claims. 0% stale on frontier models with 0% false-positive searches on timeless CS fundamentals."
+}
