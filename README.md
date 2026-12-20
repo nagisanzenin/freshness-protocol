@@ -9,7 +9,7 @@ A model-agnostic, rot-proof temporal verification protocol & Agent Skill for any
 [![Naturalistic Pass](https://img.shields.io/badge/Naturalistic_Pass-58%25_%E2%86%92_92%25-22C55E?style=flat-square&labelColor=111114)](benchmark/RESULTS.md)
 [![Registry Routing](https://img.shields.io/badge/Direct_Registry_Routing-0%25_%E2%86%92_100%25-3B82F6?style=flat-square&labelColor=111114)](skills/freshness-protocol/references/tool-routing-ladder.md)
 [![Timeless FP](https://img.shields.io/badge/Timeless_S0_FP_Search-0%25-FAF9F5?style=flat-square&labelColor=111114)](benchmark/RESULTS.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-27272A?style=flat-square&labelColor=111114)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-27272A?style=flat-square&labelColor=111114)](LICENSE)
 
 [The Structural Problem](#every-llm-is-permanently-outdated) · [Benchmark](#benchmark-results) · [Risk Matrix](#volatility--severity-matrix) · [Tool Ladder](#5-tier-tool-routing-ladder) · [vs. Context7 & Web Search](#how-this-compares-to-context7-llmstxt-and-web-search) · [Install](#install)
 
@@ -136,4 +136,4 @@ python3 scripts/build_rules.py --check # Verifies all 7 platform rule files are 
 
 ## Credits & License
 
-Inspired by `freshness-protocol.md` in [`nagisanzenin/production-grade`](https://github.com/nagisanzenin/production-grade). MIT License — see [`LICENSE`](LICENSE).
+Inspired by `freshness-protocol.md` in [`nagisanzenin/production-grade`](https://github.com/nagisanzenin/production-grade). MITNC-1.0 — see [`LICENSE`](LICENSE).
